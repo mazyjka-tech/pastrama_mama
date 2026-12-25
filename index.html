@@ -216,14 +216,127 @@
     color: var(--accent);
   }
 
-  @media (max-width: 640px) {
-    .menu { padding: 36px 22px; }
-    h1 { font-size: 30px; letter-spacing: 3px; }
-    h2 { font-size: 20px; }
-    .tinctures { grid-template-columns: 1fr; }
-    .item { flex-wrap: wrap; }
-    .item-desc { max-width: 100%; }
+  
+@media (max-width: 640px) {
+  body {
+    padding: 12px 8px 30px;
   }
+
+  .menu {
+    width: 100%;
+    padding: 34px 18px;
+    box-shadow: 0 8px 25px rgba(42,33,24,0.10);
+  }
+
+  .menu::before,
+  .menu::after {
+    width: 90px;
+    height: 90px;
+    opacity: 0.45;
+  }
+
+  .menu::before {
+    top: 8px;
+    left: 5px;
+  }
+
+  .menu::after {
+    bottom: 8px;
+    right: 5px;
+  }
+
+  header {
+    margin-bottom: 36px;
+  }
+
+  h1 {
+    font-size: clamp(25px, 7vw, 32px);
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  section {
+    margin-bottom: 36px;
+  }
+
+  h2 {
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+
+  h2 .leaf {
+    margin: 0 4px;
+  }
+
+  .tinctures {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .item {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .item > div:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-name {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .item-desc {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  .item-price {
+    font-size: 15px;
+    padding-left: 4px;
+    flex-shrink: 0;
+  }
+
+  .item-price .alt {
+    font-size: 12px;
+  }
+
+  .tinctures .note {
+    font-size: 12px;
+  }
+
+  footer {
+    margin-top: 35px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .menu {
+    padding: 30px 13px;
+  }
+
+  h1 {
+    font-size: 25px;
+    letter-spacing: 1px;
+  }
+
+  .item-name {
+    font-size: 15px;
+  }
+
+  .item-price {
+    font-size: 14px;
+  }
+}
 </style>
 </head>
 <body>
