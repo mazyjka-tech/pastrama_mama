@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Меню бара</title>
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --paper: #fbf7ee;
+    --ink: #2a2118;
+    --muted: #7a6a55;
+    --accent: #a83232;
+    --accent-soft: #c25a4a;
+    --green: #4a6b3a;
+    --gold: #b8873b;
+    --line: #e2d6bf;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1.5;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(168,50,50,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 88% 92%, rgba(74,107,58,0.07) 0%, transparent 40%);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  .menu {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 60px rgba(42,33,24,0.15);
+    padding: 60px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu::before,
+  .menu::after {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  .menu::before {
+    top: 20px; left: 20px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><g fill='none' stroke='%23a83232' stroke-width='2'><path d='M40 120 Q 60 90 90 60'/><path d='M90 60 Q 110 40 130 30'/><circle cx='30' cy='125' r='8' fill='%23a83232'/><circle cx='48' cy='112' r='7' fill='%23c25a4a'/><circle cx='60' cy='128' r='6' fill='%23a83232'/><circle cx='40' cy='140' r='5' fill='%23c25a4a'/><circle cx='120' cy='40' r='5' fill='%234a6b3a'/><circle cx='135' cy='55' r='4' fill='%234a6b3a'/><circle cx='105' cy='50' r='4' fill='%234a6b3a'/></g></svg>") no-repeat;
+  }
+  .menu::after {
+    bottom: 20px; right: 20px;
+    transform: rotate(180deg);
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><g fill='none' stroke='%234a6b3a' stroke-width='2'><path d='M40 120 Q 60 90 90 60'/><path d='M90 60 Q 110 40 130 30'/><circle cx='30' cy='125' r='8' fill='%23a83232'/><circle cx='48' cy='112' r='7' fill='%23c25a4a'/><circle cx='60' cy='128' r='6' fill='%23a83232'/><circle cx='40' cy='140' r='5' fill='%23c25a4a'/><circle cx='120' cy='40' r='5' fill='%234a6b3a'/><circle cx='135' cy='55' r='4' fill='%234a6b3a'/><circle cx='105' cy='50' r='4' fill='%234a6b3a'/></g></svg>") no-repeat;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .ornament svg { display: block; }
+
+  h1 {
+    font-size: 46px;
+    letter-spacing: 6px;
+    margin: 6px 0 8px;
+    font-weight: normal;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .subtitle {
+    color: var(--muted);
+    font-style: italic;
+    letter-spacing: 1px;
+    font-size: 15px;
+  }
+
+  section {
+    margin-bottom: 46px;
+    position: relative;
+    z-index: 1;
+  }
+
+  h2 {
+    font-size: 26px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: center;
+    margin: 0 0 6px;
+    font-weight: normal;
+    position: relative;
+  }
+  h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin: 12px auto 24px;
+    border-radius: 2px;
+  }
+  h2 .leaf {
+    display: inline-block;
+    color: var(--green);
+    margin: 0 10px;
+    vertical-align: middle;
+  }
+
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--line);
+  }
+  .item:last-child { border-bottom: none; }
+
+  .item-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .item-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 3px;
+    max-width: 580px;
+  }
+  .item-price {
+    font-size: 16px;
+    color: var(--accent);
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding-left: 12px;
+  }
+  .item-price .alt {
+    color: var(--muted);
+    font-weight: normal;
+    font-size: 13px;
+  }
+
+  /* tinctures grid */
+  .tinctures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+  }
+  .tinctures .item { border-bottom: 1px dotted var(--line); }
+
+  .tinctures .note {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+
+  /* Cocktails */
+  .cocktails .item-name {
+    font-size: 18px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Wine list */
+  .wine .item-name { font-weight: normal; }
+
+  /* small flower accents */
+  .flower-accent {
+    position: absolute;
+    color: var(--accent-soft);
+    opacity: 0.35;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 50px;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+  footer .flowers {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .menu { padding: 36px 22px; }
+    h1 { font-size: 30px; letter-spacing: 3px; }
+    h2 { font-size: 20px; }
+    .tinctures { grid-template-columns: 1fr; }
+    .item { flex-wrap: wrap; }
+    .item-desc { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="menu">
+
+  <header>
+    <div class="ornament">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="10" cy="16" r="6" fill="#a83232"/>
+        <circle cx="16" cy="12" r="5" fill="#c25a4a"/>
+        <path d="M13 8 Q 16 3 21 4" stroke="#4a6b3a" stroke-width="2" fill="none"/>
+        <ellipse cx="21" cy="6" rx="4" ry="2" fill="#4a6b3a" transform="rotate(30 21 6)"/>
+      </svg>
+      <span>❦</span>
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="10" cy="16" r="6" fill="#a83232"/>
+        <circle cx="16" cy="12" r="5" fill="#c25a4a"/>
+        <path d="M13 8 Q 16 3 21 4" stroke="#4a6b3a" stroke-width="2" fill="none"/>
+        <ellipse cx="21" cy="6" rx="4" ry="2" fill="#4a6b3a" transform="rotate(30 21 6)"/>
+      </svg>
+    </div>
+    <h1>Меню бара</h1>
+    <div class="subtitle">настойки · коктейли · вино · пиво</div>
+  </header>
+
+  <!-- НАСТОЙКИ -->
+  <section>
+    <h2><span class="leaf">🌿</span> Настойки <span class="leaf">🌿</span></h2>
+    <div class="tinctures">
+      <div class="item">
+        <div>
+          <div class="item-name">Лимончелло</div>
+          <div class="item-desc">Сливочная фисташка · 6 перцев</div>
+        </div>
+        <div class="item-price">250 ₽</div>
+      </div>
+      <div class="item">
+        <div>
+          <div class="item-name">Малина и базилик</div>
+          <div class="item-desc">Копчёный томат и чипотле</div>
+        </div>
+        <div class="item-price">250 ₽</div>
+      </div>
+      <div class="item">
+        <div>
+          <div class="item-name">Брусника и хвоя</div>
+          <div class="item-desc">Мёд и хрен · Мамахуана на роме</div>
+        </div>
+        <div class="item-price">250 ₽</div>
+      </div>
+      <div class="item">
+        <div>
+          <div class="item-name">Пралине</div>
+          <div class="item-desc">Мандарин и пихта</div>
+        </div>
+        <div class="item-price">250 ₽</div>
+      </div>
+      <div class="item">
+        <div>
+          <div class="item-name">Настойка недели</div>
+          <div class="item-desc">Всегда новая — спросите у бармена</div>
+        </div>
+        <div class="item-price">250 ₽</div>
+      </div>
+      <div class="note">— каждая настойка — маленькая история в рюмке —</div>
+    </div>
+  </section>
+
+  <!-- КОКТЕЙЛИ -->
+  <section class="cocktails">
+    <h2><span class="leaf">🍸</span> Коктейли <span class="leaf">🍸</span></h2>
+
+    <div class="item">
+      <div>
+        <div class="item-name">White Russian</div>
+        <div class="item-desc">Кофейно-сливочный коктейль на водке: после «Большого Лебовски» — любимый напиток всех чуваков</div>
+      </div>
+      <div class="item-price">650 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Clover Club</div>
+        <div class="item-desc">Нежно-малиновый вкус. Назван в честь закрытого клуба с девизом «Пока мы живём, у нас всё хорошо»</div>
+      </div>
+      <div class="item-price">700 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Margarita</div>
+        <div class="item-desc">Текила, апельсиновый ликёр и сок лайма</div>
+      </div>
+      <div class="item-price">650 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Gin Basil Smash</div>
+        <div class="item-desc">Интенсивный вкус базилика на основе джина</div>
+      </div>
+      <div class="item-price">650 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Negroni</div>
+        <div class="item-desc">Джин, кампари и красный вермут</div>
+      </div>
+      <div class="item-price">700 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Manhattan</div>
+        <div class="item-desc">Бурбон, красный вермут и биттер</div>
+      </div>
+      <div class="item-price">700 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Aviation</div>
+        <div class="item-desc">Джин, ликёр из мараскиновой вишни и свежевыжатый лимонный сок. Назван за небесный цвет</div>
+      </div>
+      <div class="item-price">700 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Paloma</div>
+        <div class="item-desc">Текила и свежевыжатый грейпфрутовый сок</div>
+      </div>
+      <div class="item-price">750 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">French 75</div>
+        <div class="item-desc">Джин, кислая и сладкая части, игристое вино</div>
+      </div>
+      <div class="item-price">650 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Zombie</div>
+        <div class="item-desc">Под свежим тропическим вкусом — три вида рома и много цитруса</div>
+      </div>
+      <div class="item-price">900 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Mai Tai</div>
+        <div class="item-desc">Ром и апельсиновый ликёр: тропический вкус, который перенесёт на Таити</div>
+      </div>
+      <div class="item-price">900 ₽</div>
+    </div>
+  </section>
+
+  <!-- ПИВО -->
+  <section>
+    <h2><span class="leaf">🍺</span> Пиво <span class="leaf">🍺</span></h2>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Американское нефильтрованное</div>
+        <div class="item-desc">Светлый бланш с мягкой горечью американского хмеля и лёгким фруктовым послевкусием</div>
+      </div>
+      <div class="item-price">490 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Индийский эль</div>
+        <div class="item-desc">Насыщенная горечь английского хмеля с оттенком смолы и хвои, лёгкий цитрус в послевкусии</div>
+      </div>
+      <div class="item-price">490 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Сухой сидр</div>
+        <div class="item-desc">Очень сухой, с заметной танинностью и выраженной кислинкой</div>
+      </div>
+      <div class="item-price">490 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Гость из Одессы</div>
+        <div class="item-desc">Всегда новый сорт, отобранный среди лучших крафтовых пивоварен</div>
+      </div>
+      <div class="item-price">490 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Bloody Ahumado Gose</div>
+      </div>
+      <div class="item-price">590 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Mazel Porter Pastrama</div>
+      </div>
+      <div class="item-price">590 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Вишнёвый цимес</div>
+      </div>
+      <div class="item-price">590 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Шалом Ингрия</div>
+      </div>
+      <div class="item-price">590 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Безалкогольное пиво</div>
+      </div>
+      <div class="item-price">390 ₽</div>
+    </div>
+  </section>
+
+  <!-- ВИНО -->
+  <section class="wine">
+    <h2><span class="leaf">🍇</span> Вино <span class="leaf">🍇</span></h2>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Каса де Барро Шардоне</div>
+        <div class="item-desc">Чили, белое</div>
+      </div>
+      <div class="item-price">540 ₽ <span class="alt">/ 3 200 ₽</span></div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Ойнос Пино Гриджо Биолоджико IGT</div>
+        <div class="item-desc">Италия, белое</div>
+      </div>
+      <div class="item-price">590 ₽ <span class="alt">/ 3 600 ₽</span></div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Кьянти Ригодина</div>
+        <div class="item-desc">Италия, красное</div>
+      </div>
+      <div class="item-price">590 ₽</div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Фузион Мальбек</div>
+        <div class="item-desc">Аргентина, красное</div>
+      </div>
+      <div class="item-price">640 ₽ <span class="alt">/ 3 900 ₽</span></div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Краб энд Мор Зинфандель «Бронко»</div>
+        <div class="item-desc">США, красное</div>
+      </div>
+      <div class="item-price">690 ₽ <span class="alt">/ 4 200 ₽</span></div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Пайтин Серработелла Барбареско DOCG</div>
+        <div class="item-desc">Италия, красное, бутылка</div>
+      </div>
+      <div class="item-price">12 900 ₽</div>
+    </div>
+  </section>
+
+  <!-- ЛИМОНАДЫ -->
+  <section>
+    <h2><span class="leaf">🍋</span> Лимонады <span class="leaf">🍋</span></h2>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Ежевика и базилик</div>
+      </div>
+      <div class="item-price">440 ₽ <span class="alt">/ 890 ₽</span></div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Жасмин-персик</div>
+      </div>
+      <div class="item-price">440 ₽ <span class="alt">/ 890 ₽</span></div>
+    </div>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Киви, клубника и гранат</div>
+      </div>
+      <div class="item-price">440 ₽ <span class="alt">/ 890 ₽</span></div>
+    </div>
+  </section>
+
+  <!-- ЧАЙ -->
+  <section>
+    <h2><span class="leaf">🍃</span> Чай <span class="leaf">🍃</span></h2>
+
+    <div class="item">
+      <div>
+        <div class="item-name">Ассам</div>
+      </div>
+      <div class="item-price">490 ₽</div>
+    </div>
+    <div class="item">
+      <div>
+        <div class="item-name">Эрл грей</div>
+      </div>
+      <div class="item-price">490 ₽</div>
+    </div>
+    <div class="item">
+      <div>
+        <div class="item-name">Жасмин</div>
+      </div>
+      <div class="item-price">490 ₽</div>
+    </div>
+    <div class="item">
+      <div>
+        <div class="item-name">Молочный улун</div>
+      </div>
+      <div class="item-price">490 ₽</div>
+    </div>
+    <div class="item">
+      <div>
+        <div class="item-name">Фруктовый</div>
+      </div>
+      <div class="item-price">490 ₽</div>
+    </div>
+  </section>
+
+  <!-- КОФЕ -->
+  <section>
+    <h2><span class="leaf">☕</span> Кофе <span class="leaf">☕</span></h2>
+
+    <div class="tinctures">
+      <div class="item">
+        <div><div class="item-name">Эспрессо</div></div>
+        <div class="item-price">200 ₽</div>
+      </div>
+      <div class="item">
+        <div><div class="item-name">Американо</div></div>
+        <div class="item-price">200 ₽</div>
+      </div>
+      <div class="item">
+        <div><div class="item-name">Двойной эспрессо</div></div>
+        <div class="item-price">270 ₽</div>
+      </div>
+      <div class="item">
+        <div><div class="item-name">Капучино</div></div>
+        <div class="item-price">270 ₽</div>
+      </div>
+      <div class="item">
+        <div><div class="item-name">Латте</div></div>
+        <div class="item-price">270 ₽</div>
+      </div>
+      <div class="item">
+        <div><div class="item-name">Флэт уайт</div></div>
+        <div class="item-price">270 ₽</div>
+      </div>
+      <div class="item">
+        <div><div class="item-name">Раф</div></div>
+        <div class="item-price">270 ₽</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОЧЕЕ -->
+  <section>
+    <h2><span class="leaf">💧</span> Прочее <span class="leaf">💧</span></h2>
+
+    <div class="item">
+      <div><div class="item-name">Крем-сода с лимоном</div></div>
+      <div class="item-price">340 ₽</div>
+    </div>
+    <div class="item">
+      <div><div class="item-name">Кола</div></div>
+      <div class="item-price">290 ₽</div>
+    </div>
+    <div class="item">
+      <div><div class="item-name">Rich Tonic</div></div>
+      <div class="item-price">290 ₽</div>
+    </div>
+    <div class="item">
+      <div><div class="item-name">Вода без газа / газированная</div></div>
+      <div class="item-price">290 ₽</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="flowers">
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="#b8873b"/><circle cx="10" cy="4" r="3" fill="#a83232"/><circle cx="10" cy="16" r="3" fill="#a83232"/><circle cx="4" cy="10" r="3" fill="#c25a4a"/><circle cx="16" cy="10" r="3" fill="#c25a4a"/></svg>
+      <span>❦</span>
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="#b8873b"/><circle cx="10" cy="4" r="3" fill="#4a6b3a"/><circle cx="10" cy="16" r="3" fill="#4a6b3a"/><circle cx="4" cy="10" r="3" fill="#a83232"/><circle cx="16" cy="10" r="3" fill="#a83232"/></svg>
+      <span>❦</span>
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="#b8873b"/><circle cx="10" cy="4" r="3" fill="#a83232"/><circle cx="10" cy="16" r="3" fill="#a83232"/><circle cx="4" cy="10" r="3" fill="#c25a4a"/><circle cx="16" cy="10" r="3" fill="#c25a4a"/></svg>
+    </div>
+    Хорошего вечера и приятного аппетита!
+  </footer>
+
+</div>
+
+</body>
+</html>
